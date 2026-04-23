@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ART.i VR System v14</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#000;
+  color:#fff;
+  transition:1s ease;
+}
+
+/* ================= LOADER ================= */
+#loader{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  font-size:14px;
+  opacity:1;
+  transition:0.6s;
+}
+
+/* ================= HERO ================= */
+.hero{
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* SLIDESHOW */
+.slideshow{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:#111;
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity 1.5s ease-in-out;
+  transform:scale(1.05);
+}
+
+.slide.active{
+  opacity:1;
+}
+
+/* DARK OVERLAY */
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  z-index:1;
+}
+
+/* TEXT */
+.hero h1,
+.hero p,
+.hero .btn{
+  position:relative;
+  z-index:2;
+}
+
+.hero h1{
+  font-size:44px;
+  letter-spacing:6px;
+}
+
+.hero p{
+  margin-top:10px;
+  opacity:0.8;
+  font-size:14px;
+  max-width:500px;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:20px;
+  padding:12px 18px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.2);
+  color:white;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+.btn:hover{
+  background:rgba(255,255,255,0.2);
+}
+
+/* ================= SECTIONS ================= */
+section{
+  padding:60px 20px;
+  text-align:center;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:25px;
+  border-radius:16px;
+  backdrop-filter:blur(12px);
+  transition:0.5s;
+  opacity:0;
+  transform:translateY(30px);
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+/* FEATURES TEXT */
+.features h2,
+.pricing h2{
+  font-size:26px;
+  margin-bottom:10px;
+}
+
+.sub{
+  opacity:0.6;
+  font-size:13px;
+}
+
+/* ICON */
+.icon{
+  font-size:26px;
+  margin-bottom:10px;
+}
+
+/* ================= PRICING ================= */
+.price{
+  font-size:26px;
+  margin:10px 0;
+  color:#00ffcc;
+}
+
+.pricing ul{
+  list-style:none;
+  font-size:13px;
+  opacity:0.8;
+  margin-top:10px;
+}
+
+.pricing li{
+  margin:6px 0;
+}
+
+.highlight{
+  border:1px solid rgba(255,255,255,0.4);
+  transform:scale(1.05);
+  background:rgba(255,255,255,0.08);
+}
+
+/* INPUT */
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  opacity:0.5;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">Loading ART.i VR System...</div>
+
+<!-- HERO -->
+<div class="hero">
+
+  <div class="slideshow">
+    <div class="slide active" style="background-image:url('img1.png')"></div>
+    <div class="slide" style="background-image:url('img2.png')"></div>
+    <div class="slide" style="background-image:url('img3.png')"></div>
+  </div>
+
+  <h1>ART.i VR SYSTEM</h1>
+  <p>Automated VR business platform for immersive tours, bookings, and clients.</p>
+
+  <a class="btn" onclick="enterVR()">Launch VR Experience</a>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <h2>Business Features</h2>
+  <p class="sub">Everything needed to run a VR business</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>360° VR Tours</h3>
+      <p>Immersive real estate and space walkthroughs.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📅</div>
+      <h3>Smart Booking</h3>
+      <p>Clients book VR tours instantly.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📲</div>
+      <h3>WhatsApp Automation</h3>
+      <p>Instant client communication system.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🖼️</div>
+      <h3>Portfolio Showcase</h3>
+      <p>Display VR projects professionally.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <h2>Pricing Packages</h2>
+  <p class="sub">Choose your VR business plan</p>
+
+  <div class="grid">
+
+    <div class="card price-card">
+      <h3>Basic</h3>
+      <div class="price">R500</div>
+      <ul>
+        <li>✔ 1 VR Scene</li>
+        <li>✔ WhatsApp Booking</li>
+      </ul>
+      <button class="btn" onclick="buyPlan('Basic','R500')">Get Started</button>
+    </div>
+
+    <div class="card price-card highlight">
+      <h3>Pro</h3>
+      <div class="price">R1500</div>
+      <ul>
+        <li>✔ 4 VR Scenes</li>
+        <li>✔ Booking System</li>
+      </ul>
+      <button class="btn" onclick="buyPlan('Pro','R1500')">Most Popular</button>
+    </div>
+
+    <div class="card price-card">
+      <h3>Enterprise</h3>
+      <div class="price">R5000</div>
+      <ul>
+        <li>✔ Full VR System</li>
+        <li>✔ Client Dashboard</li>
+      </ul>
+      <button class="btn" onclick="buyPlan('Enterprise','R5000')">Go Premium</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section>
+  <h2>Book VR Tour</h2>
+
+  <div style="max-width:500px;margin:auto;">
+    <input id="name" placeholder="Your Name"/>
+    <input id="contact" placeholder="WhatsApp Number"/>
+    <textarea id="msg" rows="4" placeholder="Details..."></textarea>
+
+    <button class="btn" onclick="sendWhatsApp()">Send Request</button>
+  </div>
+</section>
+
+<footer>
+  © ART.i VR System v14
+</footer>
+
+<script>
+
+/* ================= LOADER ================= */
+window.onload = () => {
+  document.getElementById("loader").style.opacity = "0";
+  setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+  }, 600);
+};
+
+/* ================= SLIDESHOW ================= */
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+setInterval(() => {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}, 4000);
+
+/* ================= SCROLL ANIMATION ================= */
+const cards = document.querySelectorAll(".card");
+
+function reveal(){
+  const trigger = window.innerHeight * 0.85;
+
+  cards.forEach(c => {
+    if(c.getBoundingClientRect().top < trigger){
+      c.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", reveal);
+reveal();
+
+/* ================= VR PORTAL ================= */
+function enterVR(){
+  document.body.style.opacity = "0";
+  setTimeout(() => {
+    window.location.href = "vr.html";
+  }, 900);
+}
+
+/* ================= WHATSAPP ================= */
+function sendWhatsApp(){
+  const name = document.getElementById('name').value;
+  const contact = document.getElementById('contact').value;
+  const msg = document.getElementById('msg').value;
+
+  const text =
+`VR Booking:
+Name: ${name}
+Contact: ${contact}
+Details: ${msg}`;
+
+  window.open(`https://wa.me/0000000000?text=${encodeURIComponent(text)}`);
+}
+
+/* ================= BUY PLAN ================= */
+function buyPlan(plan, price){
+  const text =
+`Hello ART.i VR System,
+I want:
+Plan: ${plan}
+Price: ${price}`;
+
+  window.open(`https://wa.me/0000000000?text=${encodeURIComponent(text)}`);
+}
+
+</script>
+
+</body>
+</html>
